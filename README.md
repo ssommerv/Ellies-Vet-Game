@@ -27,7 +27,39 @@ skill and lets you change levels, the name, voice and subjects.
 The Grown-ups corner has an **Edition** picker:
 
 - **Base edition**: every Grade 1 math and reading activity above.
-- **Chapter 3: Addition Facts to 10** (the current edition, from 23 November):
+- **Chapter 4: Subtraction Facts to 10** (the current edition, from 14 December,
+  for the unit test on Thursday 17 December): only Chapter 4 math, built from the
+  textbook pages 66–95. Until the end of the test day the title says
+  "Test practice … test on Thursday". Ten activities, every number within 10,
+  using the book's wording:
+  - taking away by crossing out (the spiders, ten frames, cube trains), and
+    "What is 2 less than 6?" ("4 is 2 less than 6. 2 taken away from 6 is 4.");
+  - counting on from the number that is less on the counting tape ("Count on
+    from 6. Stop at 9." and how many steps), and the What's Hidden? game, where
+    Biscuit hides bones under a blanket ("There were 8. Now there are 5.");
+  - counting back from the greater number on the counting tape or the
+    footprints ("Start from 9. Count back 2 steps.");
+  - number bonds to subtract, drawn with the whole on the left like the
+    chapter (strawberries, yellow beans, fish, frogs on lily pads, birds in
+    the nest);
+  - subtraction stories (squirrels and hamsters, Noorie and Jason's apples,
+    birds on the fence including all of them flying away, taking away 0 with
+    the buttons, "2 are green. 1 is not green.", crocodiles, boats, cupcakes);
+  - word problems (Nora and Keisha, the ants, Jackie's balloons, the lemons,
+    the spiders, the birds on the wire, and "takes some ... are left" with
+    Calvin's cookies, Omar's muffins and Anita's oranges);
+  - fact families (fill in the missing facts, all four facts from a picture,
+    and "Use the numbers 10, 2 and 8");
+  - missing numbers with related facts (2 + __ = 7, __ − 4 = 4), and the
+    related-fact problems of Sal, Sandra, Terrel, Jasmine and James;
+  - the Let's Practise facts, including taking away 0 and taking away all;
+  - counting back and "1 less than".
+
+  Chapters 3 and 4 are *focus* editions: while one is on, the spelling test
+  button is hidden and shop checkout is one tap, so everything Ellie practises
+  is that chapter. Picking another edition in the Grown-ups corner brings
+  everything back.
+- **Chapter 3: Addition Facts to 10** (from 23 November):
   only Chapter 3 math, built from the textbook pages 43–65, until a grown-up
   picks another edition. Nine activities, every sum within 10, using the book's
   wording:
@@ -49,9 +81,6 @@ The Grown-ups corner has an **Edition** picker:
     0, Kelly's stickers, and a few at the clinic);
   - counting and "1 more than".
 
-  It is a *focus* edition: while it is on, the spelling test button is hidden
-  and shop checkout is one tap, so everything Ellie practises is Chapter 3.
-  Picking another edition in the Grown-ups corner brings everything back.
 - **Numbers to 10** (week of 28 September): built from the Chapter 1 worksheets
   (Online Workbook 1A / Revisit 1A). Nine activities, all within 0–10: counting
   to 10, more/fewer/same and greater/less than, what comes next, 1–4 more or

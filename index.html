@@ -465,6 +465,39 @@ button.slot.chainslot.picked{background:#FFF3CF;color:var(--coral)}
 .tale.prob{background:var(--card);border-style:solid;border-color:var(--line)}
 .tale.prob p{line-height:1.35}
 .flowers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px;font-size:48px;line-height:1}
+/* Chapter 4: subtraction */
+.xable{position:relative}
+.thing{position:relative;display:inline-grid;place-items:center;min-width:52px;min-height:52px;padding:2px;border:none;background:none;font-size:40px;line-height:1}
+.counter{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #C99A0C;background:radial-gradient(circle at 35% 30%,#FFF3A0,#F2C318)}
+.xmark{position:absolute;inset:0;display:grid;place-items:center;color:#D9302C;font:900 40px/1 var(--display);text-shadow:0 0 3px #fff;pointer-events:none}
+.leaving{opacity:.45}
+.z-fence{background:linear-gradient(#DDF1FF 0 62%,#C0533B 62% 70%,#DDF1FF 70% 84%,#C0533B 84% 92%,#DDF1FF 92%)}
+.z-sand{background:#F3DFA2}
+.tint-green{filter:hue-rotate(65deg) saturate(1.4)}
+.tint-dark{filter:brightness(.35)}
+.blanket{min-width:130px;min-height:84px;border-radius:18px;border:3px solid #5A86C2;background:repeating-linear-gradient(45deg,#8FB8E8 0 12px,#A9C9EE 12px 24px);font:700 44px var(--display);color:#fff;text-shadow:0 2px 0 #4A6FA5}
+.found{display:inline-flex;gap:4px;padding:4px 8px;border-radius:14px;background:#FFF3CF;animation:popin .4s}
+.steps-note{font:700 24px var(--read);color:var(--coral-deep)}
+.steps-note:empty{display:none}
+.tbox.hopL::before{content:'';position:absolute;bottom:calc(100% + 5px);left:50%;width:100%;height:20px;box-sizing:border-box;border:3px solid var(--coral-deep);border-bottom:none;border-radius:50% 50% 0 0}
+.tbox.hopL::after{content:'';position:absolute;bottom:calc(100% - 1px);left:calc(50% - 6px);border:6px solid transparent;border-top-color:var(--coral-deep)}
+.tbox.hopL .hopn{left:100%}
+.tape.feet{gap:6px;background:none;border:none}
+.tape.feet .tbox{height:50px;border:none;border-radius:46% 46% 50% 50%/58% 58% 42% 42%;background:#F2D49B;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.tape.feet .tbox:nth-child(even){transform:translateY(8px)}
+.tape.feet .tbox.here{background:#F6C65B}
+.bond.wl .bc.w{left:6px;top:43px} .bond.wl .bc.p1{left:120px;top:4px} .bond.wl .bc.p2{left:120px;top:82px}
+.bond.wl.labeled{margin:14px 56px 0 0}
+.bond.wl .bl.p1{left:192px;top:24px} .bond.wl .bl.p2{left:192px;top:102px} .bond.wl .bl.w{left:8px;top:112px}
+.numcards{display:flex;gap:16px}
+.numcards span{width:64px;height:64px;border-radius:50%;background:#F6D9A8;display:grid;place-items:center;font:700 30px var(--read)}
+.facts{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:12px 30px}
+.facts .eqn{font-size:34px;gap:8px} .facts .ncard{min-width:50px;height:60px} .facts .ans{min-width:54px;height:50px;font-size:32px}
+@media (max-width:520px){
+  .thing{min-width:40px;min-height:40px;font-size:30px} .counter{width:30px;height:30px} .xmark{font-size:30px}
+  .facts{grid-template-columns:1fr} .facts .eqn{font-size:28px}
+  .tape.feet{gap:3px}
+}
 @media (max-width:520px){
   .numpad{grid-template-columns:repeat(6,46px);gap:7px} .nkey{height:52px;font-size:28px}
   .cube{width:28px;height:28px;border-radius:4px} .cube::after{width:9px;height:9px}
@@ -2124,7 +2157,7 @@ const ans = v => el('span', { class: 'ans' + (v == null ? '' : ' filled') }, v =
 const fillAns = (p, v) => { p.textContent = v; p.classList.add('filled'); p.classList.remove('now'); };
 // "4 + 2 = __": numbers become boxed number cards; answer boxes and '+' / '=' go in as they are.
 const eqn = (...xs) => el('div', { class: 'eqn' }, xs.map(x => typeof x === 'number' ? el('span', { class: 'ncard' }, String(x))
-  : x === '+' || x === '=' ? el('span', { class: 'op' }, x) : x));
+  : x === '+' || x === '−' || x === '=' ? el('span', { class: 'op' }, x) : x));
 const twoGroups = (x, y, ia, ib) => el('div', { class: 'twogroups' }, iconGroup(x, ia), iconGroup(y, ib));
 const iconsOf = (n, ic) => Array.isArray(ic) ? upto(0, n - 1).map(i => ic[i % ic.length]) : upto(1, n).map(() => ic);
 
@@ -2146,7 +2179,7 @@ function padFill(box, api, boxes, want, onFill, onDone) {
     return k;
   }));
   mark(); box.append(pad);
-  return () => { const w = want(got.length, got); [...pad.children].forEach(k => w.includes(+k.textContent) && k.classList.add('hint')); };
+  return () => { if (got.length >= boxes.length) return; const w = want(got.length, got); [...pad.children].forEach(k => w.includes(+k.textContent) && k.classList.add('hint')); };
 }
 // A choice row for one stage of a longer activity: a right answer calls next() instead of finishing.
 const stageChoices = (box, nums, ok, api, next) => choiceRow(box, nums.map(v => ({ label: String(v), ok: v === ok })), { win: next, miss: api.miss });
@@ -2188,13 +2221,14 @@ function countLine(first, k) {
   const boxes = upto(1, k).map(() => ans());
   return { boxes, node: el('div', { class: 'countline' }, first.map ? first.map(String).join(', ') : String(first), boxes.map(p => [', ', p])) };
 }
-// A number bond like the book's: two blue part circles joined to a red whole circle.
-// Each value is a number, '?' or null (an empty circle).
-function bondEl(p, q, w, labels) {
+// A number bond like the book's: two blue part circles joined to a red whole circle (on the left
+// with wholeLeft, as Chapter 4 draws them). Each value is a number, '?' or null (an empty circle).
+function bondEl(p, q, w, labels, wholeLeft) {
   const c = (v, cls) => el('span', { class: 'bc ' + cls + (v === '?' ? ' q' : '') }, v == null ? '' : String(v));
   const circles = [c(p, 'p1'), c(q, 'p2'), c(w, 'w')];
-  return { circles, node: el('div', { class: 'bond' + (labels ? ' labeled' : ''), 'aria-label': 'number bond' },
-    el('span', { class: 'bondlines', html: '<svg viewBox="0 0 190 150" aria-hidden="true"><line x1="38" y1="36" x2="152" y2="75"/><line x1="38" y1="114" x2="152" y2="75"/></svg>' }),
+  const lines = wholeLeft ? '<line x1="38" y1="75" x2="152" y2="36"/><line x1="38" y1="75" x2="152" y2="114"/>' : '<line x1="38" y1="36" x2="152" y2="75"/><line x1="38" y1="114" x2="152" y2="75"/>';
+  return { circles, node: el('div', { class: 'bond' + (labels ? ' labeled' : '') + (wholeLeft ? ' wl' : ''), 'aria-label': 'number bond' },
+    el('span', { class: 'bondlines', html: '<svg viewBox="0 0 190 150" aria-hidden="true">' + lines + '</svg>' }),
     labels ? [el('small', { class: 'bl p1' }, 'part'), el('small', { class: 'bl p2' }, 'part'), el('small', { class: 'bl w' }, 'whole')] : null,
     circles) };
 }
@@ -2532,6 +2566,440 @@ const CH3 = {
 // How often each Chapter 3 activity comes up (higher = more often).
 const CH3_WEIGHTS = { c3counton: 3, c3more: 3, c3bond: 3, c3sentence: 3, c3facts: 3, c3story: 3, c3word: 3, c3order: 2, c3count: 1 };
 
+/* ================= Chapter 4: Subtraction Facts to 10 (unit test practice) =================
+   Made from Ellie's Chapter 4 pages (66-95): taking away by crossing out, "What is 2 less than 6?",
+   counting on from the number that is less (and the What's Hidden? game), counting back from the
+   greater number (the counting tape and the footprints), number bonds with the whole on the left,
+   subtraction stories (taking away 0 too), real-world problems, fact families, and missing numbers
+   with related facts. Every number stays within 10, and the wording follows the book. */
+const minusEq = (x, y) => x + ' minus ' + y + ' is equal to ' + (x - y) + '.';
+const C4_THINGS = [['🕷️', 'spiders', 'spider'], ['🍪', 'cookies', 'cookie'], ['🦴', 'bones', 'bone'], ['🐟', 'fish', 'fish']];
+// Number bonds to subtract (Lesson 1). mode: cross = the part is crossed out; two = two kinds mixed
+// together; away = the part is in its own place (faded when it is leaving).
+const C4_BONDS = [
+  { ic: '🍓', mode: 'cross', za: 'plate', Q: 'How many strawberries are left on the plate?', W: ['# strawberry is left on the plate.', '# strawberries are left on the plate.'] },
+  { ic: '.bean green', icB: '.bean yellow', mode: 'two', za: 'mat', Q: 'How many yellow beans are there?', W: ['There is # yellow bean.', 'There are # yellow beans.'] },
+  { ic: '🐠', mode: 'away', za: 'water', zb: 'water', leave: true, Q: 'How many fish do not swim away?', W: ['# fish does not swim away.', '# fish do not swim away.'] },
+  { ic: '🐸', mode: 'away', za: 'pond', zb: 'sand', Q: 'How many of the frogs are on a lily pad?', W: ['# of the frogs is on a lily pad.', '# of the frogs are on a lily pad.'] },
+  { ic: '🐦', mode: 'away', za: 'nest', zb: 'sky', leave: true, Q: 'How many birds are left in the nest?', W: ['# bird is left in the nest.', '# birds are left in the nest.'] },
+];
+// Subtraction stories (Lesson 2 and the wrap-up). B is the part taken away (or the first kind); W is what is left.
+const C4_STORIES = [
+  { ic: '🐿️', icB: '🐹', mode: 'two', za: 'grass', A: 'There are # animals.', B: ['# is a squirrel.', '# are squirrels.'], W: ['# is a hamster.', '# are hamsters.'], Q: 'How many are hamsters?' },
+  { ic: '🍎', mode: 'cross', za: 'table', A: 'Noorie has # apples.', B: ['Jason takes # apple.', 'Jason takes # apples.'], W: ['Noorie has # apple left.', 'Noorie has # apples left.'], Q: 'How many apples does Noorie have left?' },
+  { ic: '🐤', mode: 'away', za: 'fence', zb: 'sky', leave: true, all: true, A: '# birds are on the fence.', B: ['# bird flies away.', '# birds fly away.'], W: ['# bird is left on the fence.', '# birds are left on the fence.'], Q: 'How many birds are left on the fence?' },
+  { ic: '🔘', mode: 'cross', za: 'mat', zero: true, A: 'I have # buttons on my jeans.', B: ['# button falls off.', '# buttons fall off.'], W: ['# button is still on my jeans.', '# buttons are still on my jeans.'], Q: 'How many buttons are still on my jeans?' },
+  { ic: '🍏', icB: '🍎', mode: 'two', za: 'table', A: 'There are # apples.', B: ['# is green.', '# are green.'], W: ['# is not green.', '# are not green.'], Q: 'How many are not green?' },
+  { ic: '🐊', mode: 'away', za: 'sand', zb: 'water', leave: true, A: 'There are # crocodiles.', B: ['# crocodile goes into the water.', '# crocodiles go into the water.'], W: ['# crocodile is still on the sand.', '# crocodiles are still on the sand.'], Q: 'How many crocodiles are still on the sand?' },
+  { ic: '⛵', icB: '🛶', mode: 'two', za: 'water', A: 'There are # boats.', B: ['# is a sailboat.', '# are sailboats.'], W: ['# is a canoe.', '# are canoes.'], Q: 'How many are canoes?' },
+  { ic: '🧁', mode: 'cross', za: 'table', A: 'There are # cupcakes at the party.', B: ['The children eat # cupcake.', 'The children eat # cupcakes.'], W: ['# cupcake is left.', '# cupcakes are left.'], Q: 'How many cupcakes are left?' },
+];
+// Real-world problems (Lesson 3 and the wrap-up). some: "Calvin takes some. 6 cookies are left." (the answer is what was taken).
+const C4_PROBLEMS = [
+  { ic: ['🍊', '🍊'], A: 'Nora and Keisha have # oranges.', B: ['Nora has # orange.', 'Nora has # oranges.'], Q: 'How many oranges does Keisha have?', W: ['Keisha has # orange.', 'Keisha has # oranges.'] },
+  { ic: ['🐜|tint-dark', '🐜'], A: 'There are # ants.', B: ['# ant is black.', '# ants are black.'], Q: 'How many ants are red?', W: ['# ant is red.', '# ants are red.'] },
+  { ic: '🎈', cross: true, A: 'Jackie has # balloons.', B: ['# balloon bursts.', '# balloons burst.'], Q: 'How many balloons does Jackie have left?', W: ['Jackie has # balloon left.', 'Jackie has # balloons left.'] },
+  { ic: ['🍋', '🍋|tint-green'], A: 'A tree has # lemons.', B: ['# of the lemons is yellow.', '# of the lemons are yellow.'], Q: 'How many lemons are green?', W: ['# lemon is green.', '# lemons are green.'] },
+  { ic: '🕷️', cross: true, A: '# spiders are having breakfast.', B: ['# spider walks away.', '# spiders walk away.'], Q: 'How many spiders are left?', W: ['# spider is left.', '# spiders are left.'] },
+  { ic: '🐦', cross: true, A: '# birds are on a wire.', B: ['# bird flies away.', '# birds fly away.'], Q: 'How many birds are still on the wire?', W: ['# bird is still on the wire.', '# birds are still on the wire.'] },
+  { ic: '🍪', some: true, A: 'There are # cookies on a plate.', S: 'Calvin takes some.', C: ['# cookie is left.', '# cookies are left.'], Q: 'How many cookies does he take?', W: ['Calvin takes # cookie.', 'Calvin takes # cookies.'] },
+  { ic: '🧁', some: true, A: 'There are # muffins.', S: 'Omar takes some.', C: ['# muffin is left.', '# muffins are left.'], Q: 'How many muffins does Omar take?', W: ['Omar takes # muffin.', 'Omar takes # muffins.'] },
+  { ic: '🍊', some: true, A: 'Mom has # oranges.', S: 'Anita eats some of the oranges.', C: ['# orange is left.', '# oranges are left.'], Q: 'How many oranges does Anita eat?', W: ['Anita eats # orange.', 'Anita eats # oranges.'] },
+  { ic: '🩹', cross: true, A: 'Doctor {name} has # bandages.', B: ['She uses # bandage.', 'She uses # bandages.'], Q: 'How many bandages are left?', W: ['# bandage is left.', '# bandages are left.'] },
+];
+// Using related facts (Lesson 4). start: the first number is missing (__ - 4 = 5); change: the added part is missing (3 + __ = 7).
+const C4_RELATED = [
+  { type: 'start', ic: '🍫', A: 'Sal has some granola bars.', B: ['He gives # to his brother.', 'He gives # to his brother.'], C: ['Sal has # left.', 'Sal has # left.'], Q: 'How many granola bars did Sal have?', W: 'Sal had # granola bars.' },
+  { type: 'start', ic: '🧊', A: 'Sandra has some cubes.', B: ['She puts # cube in a bag.', 'She puts # cubes in a bag.'], C: ['# cube is left.', '# cubes are left.'], Q: 'How many cubes did Sandra have?', W: 'Sandra had # cubes.' },
+  { type: 'change', ic: '✏️', A: ['Terrel has # pencil.', 'Terrel has # pencils.'], B: 'Joe gives him some pencils.', C: 'Terrel now has # pencils.', Q: 'How many pencils does Joe give Terrel?', W: ['Joe gives Terrel # pencil.', 'Joe gives Terrel # pencils.'] },
+  { type: 'change', ic: '🐞', A: ['Jasmine has # ladybug in a jar.', 'Jasmine has # ladybugs in a jar.'], B: 'She finds some ladybugs in the garden.', C: 'Jasmine now has # ladybugs.', Q: 'How many ladybugs does she find?', W: ['Jasmine finds # ladybug.', 'Jasmine finds # ladybugs.'] },
+  { type: 'change', ic: '🧦', A: ['James has # sock.', 'James has # socks.'], B: 'He finds more socks under his bed.', C: 'He has # socks now.', Q: 'How many socks does he find?', W: ['James finds # sock under his bed.', 'James finds # socks under his bed.'] },
+];
+const C4_FAMILY_PICS = [['🧸', '🐻‍❄️'], ['🍎', '🍊'], ['🏓', '🏏'], ['🖍️', '🖊️'], ['❤️', '💙'], ['🐶', '🐱']];
+
+// An icon: an emoji, a drawn thing ('.bean green') or a tinted emoji ('🍋|tint-green').
+const iconEl = (spec, cls) => spec[0] === '.' ? el('span', { class: spec.slice(1).replace('.', ' ') + (cls ? ' ' + cls : '') })
+  : spec.includes('|') ? el('span', { class: spec.split('|')[1] + (cls ? ' ' + cls : '') }, spec.split('|')[0]) : el('span', { class: cls || null }, spec);
+const zoneEl = (kind, icons, cls) => el('div', { class: 'zone z-' + kind + (cls ? ' ' + cls : '') }, icons);
+const crossOut = node => { node.classList.add('crossed'); node.append(el('b', { class: 'xmark', 'aria-hidden': 'true' }, '✗')); };
+const groupOf = (n, spec) => el('div', { class: 'group' }, iconsOf(n, spec).map(s => iconEl(s)));
+// A picture of a whole and a part: crossed out, two kinds mixed, or the part in its own place.
+function partPicture(t, w, part) {
+  const ic = Array.isArray(t.ic) ? t.ic : [t.ic, t.icB || t.ic];
+  if (t.mode === 'two') return el('div', { class: 'scene' }, zoneEl(t.za, shuffle([...upto(1, part).map(() => iconEl(ic[0])), ...upto(1, w - part).map(() => iconEl(ic[1]))])));
+  if (t.mode === 'away') return el('div', { class: 'scene' }, zoneEl(t.za, upto(1, w - part).map(() => iconEl(ic[0]))),
+    t.leave ? el('span', { class: 'joinarrow', 'aria-hidden': 'true' }, '➡') : null, zoneEl(t.zb, upto(1, part).map(() => iconEl(ic[0], t.leave ? 'leaving' : null))));
+  const items = upto(1, w).map(() => iconEl(ic[0], 'thing'));
+  items.slice(w - part).forEach(crossOut);
+  return el('div', { class: 'scene' }, zoneEl(t.za, items));
+}
+// Counting back: the counting tape, or footprints from 10 down to 1, with "Start here" under the greater number.
+function backTapeEl(start, feet, tap) {
+  const cells = {};
+  const node = el('div', { class: 'tape' + (feet ? ' feet' : '') }, (feet ? upto(1, 10).reverse() : upto(1, 10)).map(i => {
+    const cls = 'tbox' + (i === start ? ' start here' : '');
+    const c = tap && i < start ? btn({ class: cls, 'aria-label': String(i), onclick: () => tap(i, c) }, String(i)) : el('span', { class: cls }, String(i));
+    return (cells[i] = c);
+  }));
+  return { node, cells };
+}
+// A jump back drawn from the box before (to the right on the tape; the footprints run the other way).
+const hopBack = (cell, k, feet) => { cell.classList.add(feet ? 'hop' : 'hopL'); cell.append(el('i', { class: 'hopn' }, String(k))); };
+function backTapeHint(n, k) {
+  const t = backTapeEl(n, false);
+  upto(1, Math.min(k, n - 1)).forEach(j => hopBack(t.cells[n - j], j, false));   // the tape starts at 1
+  return t.node;
+}
+// Fill "_ - _ = _" (whole first, then either part), mirroring each number into a whole-left number bond.
+function minusFill(box, api, boxes, w, a, b, bond, onDone, extra) {
+  const want = (i, got) => i === 0 ? [w] : i === 1 ? [a, b] : i === 2 ? [w - got[1]] : [extra];
+  return padFill(box, api, boxes, want, (i, v, got) => {
+    if (bond && i < 3) fillCircle(bond.circles[[2, 0, 1][i]], v);
+    return i === 2 ? minusEq(got[0], got[1]) : null;
+  }, onDone);
+}
+const nowAre = n => n === 1 ? 'Now there is 1.' : 'Now there are ' + n + '.';
+
+const CH4 = {
+  c4take: { area: 'math', label: 'Take away', curric: 'Chapter 4 Lesson 1 – subtract by taking away (crossing out); "What is 2 less than 6?"', make(l) {
+    const n = l === 1 ? rnd(3, 6) : rnd(4, 10), k = rnd(1, l === 1 ? Math.min(3, n - 1) : n - 1), r = n - k;
+    const view = pick(['things', 'frame', 'train']), less = l > 1 && Math.random() < 0.4, [ic, many, one] = pick(C4_THINGS);
+    const ask = less ? 'What is ' + k + ' less than ' + n + '?' : 'What is ' + n + ' minus ' + k + '?';
+    return {
+      prompt: less ? ask : n + ' − ' + k + ' = ?', speak: ask + ' Cross out ' + k + '.',
+      build(box, api) {
+        const p = ans(), stage = el('div', { class: 'stage' }), colour = pick(C3_COLOURS);
+        let crossed = 0, hint = null;
+        const after = less ? r + ' is ' + k + ' less than ' + n + '! ' + k + ' taken away from ' + n + ' is ' + r + '.'
+          : minusEq(n, k) + (view === 'things' ? ' ' + (r === 1 ? '1 ' + one + ' is left.' : r + ' ' + many + ' are left.') : '');
+        const items = upto(1, n).map(() => {
+          const b = btn({ class: 'xable ' + (view === 'things' ? 'thing' : view === 'train' ? 'cube k-' + colour : 'counter'), 'aria-label': 'cross out', onclick: () => {
+            if (crossed >= k || b.classList.contains('crossed')) return;
+            crossOut(b); crossed++; sfx.tap(); say(String(crossed));
+            if (crossed === k) setTimeout(answer, 600);
+          } }, view === 'things' ? ic : '');
+          return b;
+        });
+        const frameCells = upto(1, 10).map(i => el('span', null, items[i - 1] || null));
+        box.append(view === 'things' ? el('div', { class: 'scene' }, zoneEl('mat', items))
+          : view === 'train' ? el('div', { class: 'train' }, el('span', { class: 'grp' }, el('em', null, el('b', null, String(n))), items))
+          : el('div', { class: 'frame cubeframe' }, frameCells),
+          el('p', { class: 'ask' }, 'Cross out ' + k + '.'),
+          less ? el('div', { class: 'eqn' }, p, el('span', { class: 'words' }, 'is ' + k + ' less than ' + n + '.')) : eqn(n, '−', k, '=', p), stage);
+        hint = () => { const b = items.find(x => !x.classList.contains('crossed')); if (b && crossed < k) b.classList.add('hint'); };
+        function answer() {
+          items.forEach(x => x.classList.remove('hint'));
+          hint = l === 3 ? padFill(stage, api, [p], () => [r], null, () => api.win(after))
+            : stageChoices(stage, near(r, 0, 10), r, api, () => { fillAns(p, r); api.win(after); });
+          sayNext(less ? ask : 'How many are left?');
+        }
+        return () => hint && hint();
+      },
+    };
+  } },
+
+  c4counton: { area: 'math', label: 'Count on to subtract', curric: "Chapter 4 Lesson 1 – subtract by counting on from the number that is less; the What's Hidden? game", make(l) {
+    const big = rnd(l === 1 ? 4 : 5, 10), k = rnd(1, Math.min(l === 1 ? 3 : 5, big - 1)), small = big - k;
+    if (l > 1 && Math.random() < 0.4) {
+      // the What's Hidden? game (page 73): Biscuit hides some bones under a blanket
+      const hid = 'Biscuit hid ' + k + (k === 1 ? ' bone!' : ' bones!');
+      return {
+        prompt: "What's hidden? There were " + big + '. ' + nowAre(small),
+        speak: 'Biscuit hid some bones under the blanket! There were ' + big + '. ' + nowAre(small) + ' Tap the blanket to count on.',
+        build(box, api) {
+          const cl = countLine(small, k), stage = el('div', { class: 'stage' }), p = ans();
+          let counted = 0, hint = null;
+          const blanket = btn({ class: 'blanket', 'aria-label': 'blanket', onclick: () => {
+            if (counted >= k) return;
+            counted++; fillAns(cl.boxes[counted - 1], small + counted); sfx.tap(); say(String(small + counted));
+            if (counted === k) setTimeout(reveal, 600);
+          } }, '?');
+          box.append(el('div', { class: 'scene' }, zoneEl('mat', [...upto(1, small).map(() => iconEl('🦴')), blanket])), el('p', { class: 'ask' }, 'Tap the blanket to count on.'), cl.node,
+            el('div', { class: 'eqn' }, el('span', { class: 'words' }, 'Biscuit hid'), p, el('span', { class: 'words' }, k === 1 ? 'bone.' : 'bones.')), stage);
+          hint = () => { blanket.classList.add('hint'); };
+          function reveal() {
+            blanket.replaceWith(el('span', { class: 'found' }, upto(1, k).map(() => iconEl('🦴'))));
+            hint = stageChoices(stage, near(k, 1, 10), k, api, () => { fillAns(p, k); api.win(hid + ' ' + minusEq(big, small)); });
+            sayNext('How many did Biscuit hide?');
+          }
+          return () => hint && hint();
+        },
+      };
+    }
+    const ask = 'What is ' + big + ' minus ' + small + '?';
+    return {
+      prompt: big + ' − ' + small + ' = ?', speak: ask + ' Count on from the number that is less, ' + small + '. Stop at ' + big + '.',
+      build(box, api) {
+        const p = ans(), cl = countLine(small, k), stage = el('div', { class: 'stage' }), steps = el('div', { class: 'steps-note' });
+        let counted = 0, hint = null;
+        const t = tapeEl(small, { tap: (i, cell) => {
+          if (counted >= k) return;
+          if (i !== small + counted + 1) return api.miss(cell, 'Count on from ' + (small + counted) + '. Tap the next box.');
+          counted++; hopTo(cell, counted); fillAns(cl.boxes[counted - 1], small + counted); sfx.tap(); say(String(small + counted));
+          if (counted === k) setTimeout(answer, 600);
+        } });
+        box.append(eqn(big, '−', small, '=', p), el('p', { class: 'ask' }, 'Count on from ' + small + '. Stop at ' + big + '.'), t.node, cl.node, steps, stage);
+        hint = () => { const c = t.cells[small + counted]; if (c && counted < k) c.classList.add('hint'); };
+        function answer() {
+          steps.textContent = 'Stop at ' + big + '. How many steps?';
+          hint = stageChoices(stage, near(k, 1, 10), k, api, () => { fillAns(p, k); steps.textContent = k + (k === 1 ? ' step' : ' steps'); api.win(minusEq(big, small)); });
+          sayNext('How many steps?');
+        }
+        return () => hint && hint();
+      },
+    };
+  } },
+
+  c4countback: { area: 'math', label: 'Count back to subtract', curric: 'Chapter 4 Lesson 1 – subtract by counting back from the greater number (counting tape, footprints)', make(l) {
+    const big = rnd(l === 1 ? 4 : 5, 10), k = l === 1 ? rnd(1, 2) : rnd(1, Math.min(l === 2 ? 3 : 4, big - 1)), r = big - k;
+    const feet = Math.random() < 0.5, ask = 'What is ' + big + ' minus ' + k + '?';
+    return {
+      prompt: big + ' − ' + k + ' = ?', speak: ask + ' Start from the greater number, ' + big + '. Count back ' + k + (k === 1 ? ' step.' : ' steps.'),
+      build(box, api) {
+        const p = ans(), cl = countLine(big, k), stage = el('div', { class: 'stage' });
+        let counted = 0, hint = null;
+        const t = backTapeEl(big, feet, (i, cell) => {
+          if (counted >= k) return;
+          if (i !== big - counted - 1) return api.miss(cell, 'Count back from ' + (big - counted) + '. Tap the next box.');
+          counted++; hopBack(cell, counted, feet); fillAns(cl.boxes[counted - 1], big - counted); sfx.tap(); say(String(big - counted));
+          if (counted === k) setTimeout(answer, 600);
+        });
+        box.append(eqn(big, '−', k, '=', p), el('p', { class: 'ask' }, 'Start at ' + big + '. Count back ' + k + (k === 1 ? ' step.' : ' steps.')), t.node, cl.node, stage);
+        hint = () => { const c = t.cells[big - counted - 1]; if (c && counted < k) c.classList.add('hint'); };
+        function answer() {
+          hint = stageChoices(stage, near(r, 0, 10), r, api, () => { fillAns(p, r); api.win(minusEq(big, k)); });
+          sayNext(ask);
+        }
+        return () => hint && hint();
+      },
+    };
+  } },
+
+  c4bond: { area: 'math', label: 'Number bonds to subtract', curric: 'Chapter 4 Lesson 1 – use number bonds to subtract (whole, part, part)', make(l) {
+    const t = pick(C4_BONDS), w = rnd(l === 1 ? 3 : 5, l === 1 ? 7 : 10), a = rnd(1, w - 1), r = w - a;
+    return {
+      prompt: t.Q, speak: t.Q + ' Use number bonds to subtract.',
+      build(box, api) {
+        const after = exclaim(c3say(t.W, r)), p = ans(), pw = ans();
+        const bond = l === 3 ? bondEl(null, null, null, true, true) : bondEl(a, '?', w, true, true);
+        box.append(partPicture(t, w, a), el('div', { class: 'solve' }, bond.node,
+          l === 3 ? null : eqn(w, '−', a, '=', p)), el('div', { class: 'tale' }, c3line(t.W, r, pw)));
+        if (l === 1) return choiceRow(box, near(r, 0, 10).map(v => ({ label: String(v), ok: v === r,
+          after: () => { fillAns(p, r); fillAns(pw, r); fillCircle(bond.circles[1], r); return after; } })), api);
+        if (l === 2) return padFill(box, api, [p, pw], () => [r], (i, v) => { fillCircle(bond.circles[1], v); return minusEq(w, a); }, () => api.win(after));
+        const e = [ans(), ans(), ans()];
+        box.querySelector('.solve').append(eqn(e[0], '−', e[1], '=', e[2]));
+        return minusFill(box, api, [...e, pw], w, a, r, bond, () => api.win(after), r);
+      },
+    };
+  } },
+
+  c4story: { area: 'math', label: 'Subtraction stories', curric: 'Chapter 4 Lesson 2 – tell subtraction stories about pictures (taking away 0 too)', make(l) {
+    const st = pick(C4_STORIES), w = rnd(l === 1 ? 3 : 4, l === 1 ? 6 : 10);
+    let b = rnd(1, l === 1 ? Math.min(3, w - 1) : w - 1);
+    if (st.zero && Math.random() < 0.5) b = 0;                       // "0 buttons fall off. 3 - 0 = 3."
+    if (st.all && l > 1 && Math.random() < 0.25) b = w;              // they all fly away: 8 - 8 = 0
+    const r = w - b, told = 'Look at the picture. Tell a subtraction story.';
+    return {
+      prompt: l === 1 ? st.Q : 'Tell a subtraction story.',
+      speak: told + ' ' + (l === 1 ? c3say(st.A, w) + ' ' + c3say(st.B, b) + ' ' + st.Q : 'Fill in the blanks.'),
+      build(box, api) {
+        box.append(partPicture(st, w, b));
+        const after = exclaim(c3say(st.W, r));
+        if (l === 1) {
+          const p = ans();
+          box.append(el('div', { class: 'tale' }, el('p', null, c3say(st.A, w)), el('p', null, c3say(st.B, b)), c3line(st.W, r, p)));
+          return choiceRow(box, near(r, 0, 10).map(v => ({ label: String(v), ok: v === r, after: () => { fillAns(p, r); return after; } })), api);
+        }
+        const [pa, pb, pw] = [ans(), ans(), ans()], sub = l === 3 ? [ans(), ans(), ans()] : [];
+        box.append(el('div', { class: 'tale' }, c3line(st.A, w, pa), c3line(st.B, b, pb),
+          l === 3 ? eqn(sub[0], '−', sub[1], '=', sub[2]) : null, c3line(st.W, r, pw)));
+        const boxes = [pa, pb, ...sub, pw];
+        const want = (i, got) => i === 0 ? [w] : i === 1 ? [b] : i === boxes.length - 1 ? [r] : i === 2 ? [w] : i === 3 ? [b, r] : [w - got[3]];
+        const said = (i, v, got) => i === 0 ? c3say(st.A, w) : i === 1 ? c3say(st.B, b) : i === 4 && l === 3 ? minusEq(got[2], got[3]) : null;
+        return padFill(box, api, boxes, want, said, () => api.win(after));
+      },
+    };
+  } },
+
+  c4word: { area: 'math', label: 'Word problems', curric: 'Chapter 4 Lesson 3 – real-world problems: subtraction', make(l) {
+    const pr = pick(C4_PROBLEMS), w = rnd(l === 1 ? 3 : 4, l === 1 ? 7 : 10), b = rnd(1, w - 1), r = w - b;
+    // b is the part we are told about; the answer is the other part (for "takes some", what was taken)
+    const lines = pr.some ? [c3say(pr.A, w), pr.S, c3say(pr.C, r)] : [c3say(pr.A, w), c3say(pr.B, b)], q = c3tpl(pr.Q);
+    const answer = pr.some ? b : r, known = pr.some ? r : b;
+    return {
+      prompt: 'Solve.', speak: lines.join(' ') + ' ' + q,
+      build(box, api) {
+        const ic = Array.isArray(pr.ic) ? pr.ic : [pr.ic, pr.ic];
+        const pics = pr.cross || pr.some ? partPicture({ ic: ic[0], mode: 'cross', za: 'mat' }, w, b)
+          : el('div', { class: 'twogroups' }, groupOf(b, ic[0]), groupOf(r, ic[1]));
+        const card = el('div', { class: 'tale prob' }, lines.map(t => el('p', null, t)), el('p', { class: 'q' }, q));
+        const p = ans(), after = exclaim(c3say(pr.W, answer));
+        box.append(card);
+        if (l < 3) box.append(pics);
+        if (l === 1) {
+          box.append(el('div', { class: 'tale' }, c3line(pr.W, answer, p)));
+          return choiceRow(box, near(answer, 0, 10).map(v => ({ label: String(v), ok: v === answer, after: () => { fillAns(p, answer); return after; } })), api);
+        }
+        // Like the book: the subtraction sentence fills in the number bond (whole on the left), then the answer.
+        const bond = bondEl(null, null, null, false, true), e = [ans(), ans(), ans()];
+        box.append(el('div', { class: 'solve' }, eqn(e[0], '−', e[1], '=', e[2]), bond.node), el('div', { class: 'tale' }, c3line(pr.W, answer, p)));
+        const hint = minusFill(box, api, [...e, p], w, known, answer, bond, () => api.win(after), answer);
+        return () => { if (l === 3 && !pics.isConnected) card.after(pics); hint(); };
+      },
+    };
+  } },
+
+  c4family: { area: 'math', label: 'Fact families', curric: 'Chapter 4 Lesson 4 – fact families: related addition and subtraction facts', make(l) {
+    let w, a;
+    do { w = rnd(l === 1 ? 3 : 4, 10); a = rnd(1, w - 1); } while (a * 2 === w);
+    const b = w - a, kind = l === 1 ? 'one' : l === 2 ? pick(['two', 'all']) : pick(['all', 'numbers']);
+    const ask = kind === 'numbers' ? 'Use the numbers ' + w + ', ' + a + ' and ' + b + ' to write a fact family.'
+      : kind === 'all' ? 'Use the picture to write a fact family.' : kind === 'one' ? 'Write the missing fact in the fact family.' : 'Write the missing facts in the fact family.';
+    return {
+      prompt: ask, speak: (kind === 'numbers' ? '' : 'Look at the picture. ') + ask,
+      build(box, api) {
+        const [ia, ib] = pick(C4_FAMILY_PICS);
+        if (kind === 'numbers') box.append(el('div', { class: 'numcards' }, shuffle([w, a, b]).map(v => el('span', null, String(v)))));
+        else box.append(twoGroups(a, b, ia, ib), bondEl(a, b, w).node);
+        // The four facts: a + b, b + a, w - a, w - b. Given facts show their numbers; the rest are answer boxes.
+        const facts = [[a, '+', b, w], [b, '+', a, w], [w, '−', a, b], [w, '−', b, a]];
+        const open = kind === 'one' ? [pick([1, 3])] : kind === 'two' ? [1, 3] : [0, 1, 2, 3];
+        const boxes = [], slots = [];
+        const rows = facts.map((f, fi) => {
+          if (!open.includes(fi)) return eqn(f[0], f[1], f[2], '=', f[3]);
+          const bs = [ans(), ans(), ans()];
+          bs.forEach((x, j) => { boxes.push(x); slots.push([fi, j]); });
+          return eqn(bs[0], f[1], bs[1], '=', bs[2]);
+        });
+        box.append(el('div', { class: 'facts' }, rows));
+        // Any order of parts is fine, as long as the second fact of each kind swaps them.
+        const want = (i, got) => {
+          const [fi, j] = slots[i], first = boxes.findIndex((x, n) => slots[n][0] === fi);
+          const sub = fi >= 2, otherFact = sub ? (fi === 2 ? 3 : 2) : (fi === 0 ? 1 : 0);
+          // the part used by the other fact of the same kind, if it is already known
+          const otherPos = sub ? 1 : 0, oi = boxes.findIndex((x, n) => slots[n][0] === otherFact && slots[n][1] === otherPos);
+          const used = open.includes(otherFact) ? (oi > -1 && oi < i ? got[oi] : null) : facts[otherFact][sub ? 2 : 0];
+          const parts = [a, b].filter(v => v !== used || a === b);
+          if (!sub) return j === 0 ? parts : j === 1 ? [w - got[first]] : [w];
+          return j === 0 ? [w] : j === 1 ? parts : [w - got[first + 1]];
+        };
+        return padFill(box, api, boxes, want, (i, v, got) => {
+          const [fi, j] = slots[i];
+          if (j !== 2) return null;
+          const first = boxes.findIndex((x, n) => slots[n][0] === fi);
+          return fi < 2 ? plusEq(got[first], got[first + 1]) : minusEq(got[first], got[first + 1]);
+        }, () => api.win('Each fact in a fact family has the same parts and whole.'));
+      },
+    };
+  } },
+
+  c4missing: { area: 'math', label: 'Missing numbers', curric: 'Chapter 4 Lesson 4 – use related facts to find the missing number', make(l) {
+    if (l === 3 && Math.random() < 0.5) {
+      // "Sal has some granola bars. He gives 4 to his brother. Sal has 5 left." with the related fact to help
+      const pr = pick(C4_RELATED), x = rnd(1, 5), y = rnd(1, Math.min(5, 10 - x)), w = x + y;
+      const lines = pr.type === 'start' ? [pr.A, c3say(pr.B, x), c3say(pr.C, y)] : [c3say(pr.A, x), pr.B, c3say(pr.C, w)];
+      const answer = pr.type === 'start' ? w : y;
+      return {
+        prompt: 'Solve.', speak: lines.join(' ') + ' ' + pr.Q,
+        build(box, api) {
+          const [eq, rel, pw] = [ans(), ans(), ans()];
+          box.append(el('div', { class: 'tale prob' }, lines.map(t => el('p', null, t)), el('p', { class: 'q' }, pr.Q)),
+            el('div', { class: 'tale' }, pr.type === 'start' ? eqn(eq, '−', x, '=', y) : eqn(x, '+', eq, '=', w),
+              el('p', null, pr.type === 'start' ? x + ' + ' + y + ' = ' : w + ' − ' + x + ' = ', rel, pr.type === 'start' ? ' is the related addition fact.' : ' is the related subtraction fact.'),
+              c3line(pr.W, answer, pw)));
+          // the related fact first, then the missing number, then the answer
+          const boxes = [rel, eq, pw];
+          return padFill(box, api, boxes, () => [answer], i => i === 0 ? (pr.type === 'start' ? plusEq(x, y) : minusEq(w, x)) : null,
+            () => api.win(exclaim(c3say(pr.W, answer))));
+        },
+      };
+    }
+    const w = rnd(l === 1 ? 3 : 4, l === 1 ? 6 : 10), a = rnd(1, w - 1), b = w - a;
+    const kind = pick(l === 1 ? ['add', 'sub'] : ['add', 'sub', 'addFirst', 'subFirst']);
+    // add: a + __ = w; addFirst: __ + a = w; sub: w - __ = b; subFirst: __ - a = b
+    const q = { add: [a + ' + __ = ' + w, a + ' plus what is equal to ' + w + '?', b],
+      addFirst: ['__ + ' + a + ' = ' + w, 'What plus ' + a + ' is equal to ' + w + '?', b],
+      sub: [w + ' − __ = ' + b, w + ' minus what is equal to ' + b + '?', a],
+      subFirst: ['__ − ' + a + ' = ' + b, 'What minus ' + a + ' is equal to ' + b + '?', w] }[kind];
+    const answer = q[2];
+    const done = { add: plusEq(a, b), addFirst: plusEq(b, a), sub: minusEq(w, a), subFirst: minusEq(w, a) }[kind];
+    return {
+      prompt: q[0], speak: q[1] + ' Use related facts to help you.',
+      build(box, api) {
+        const p = ans();
+        box.append({ add: () => eqn(a, '+', p, '=', w), addFirst: () => eqn(p, '+', a, '=', w), sub: () => eqn(w, '−', p, '=', b), subFirst: () => eqn(p, '−', a, '=', b) }[kind]());
+        const hint = choiceRow(box, near(answer, 0, 10).map(v => ({ label: String(v), ok: v === answer, after: () => { fillAns(p, answer); return done; } })), api);
+        // the hint shows the number bond the related facts come from
+        let shown = false;
+        const helper = { add: () => bondEl(a, '?', w), addFirst: () => bondEl(a, '?', w), sub: () => bondEl('?', b, w, false, true), subFirst: () => bondEl(a, b, '?', false, true) }[kind];
+        return () => { if (!shown) box.firstChild.after(helper().node); shown = true; hint(); };
+      },
+    };
+  } },
+
+  c4facts: { area: 'math', label: "Let's practise subtracting", curric: 'Chapter 4 – subtraction facts to 10 (count on, count back, take away 0)', make(l) {
+    const book = [[10, 4], [8, 2], [9, 3], [10, 5], [8, 7], [8, 6], [6, 3], [10, 7], [9, 5], [7, 2], [8, 4], [10, 3], [5, 3], [7, 3], [10, 6], [9, 4], [9, 6], [7, 4], [10, 9], [8, 5]];
+    if (l > 1 && Math.random() < 0.3) {
+      const [k, n] = Math.random() < 0.5 ? pick([[3, 5], [4, 10], [2, 6], [5, 8], [3, 7]]) : (n => [rnd(1, Math.min(5, n)), n])(rnd(3, 10)), r = n - k;
+      const ask = 'What is ' + k + ' less than ' + n + '?';
+      return {
+        prompt: ask, speak: ask,
+        build(box, api) {
+          const p = ans();
+          box.append(el('div', { class: 'eqn' }, el('span', { class: 'words' }, ask), p));
+          const hint = choiceRow(box, near(r, 0, 10).map(v => ({ label: String(v), ok: v === r, after: () => { fillAns(p, r); return k + ' less than ' + n + ' is ' + r + '!'; } })), api);
+          let shown = false;
+          return () => { if (!shown) box.firstChild.after(backTapeHint(n, k)); shown = true; hint(); };
+        },
+      };
+    }
+    let n, k;
+    if (l > 1 && Math.random() < 0.15) { n = rnd(1, 10); k = Math.random() < 0.5 ? 0 : n; }   // take away 0, or all of them
+    else if (Math.random() < 0.4) [n, k] = pick(book.filter(([x, y]) => l > 1 || y <= 3 || x - y <= 2));
+    else { n = rnd(l === 1 ? 3 : 4, l === 1 ? 7 : 10); k = rnd(1, l === 1 ? Math.min(2, n - 1) : Math.min(l === 2 ? 5 : 9, n)); }
+    const r = n - k;
+    return {
+      prompt: n + ' − ' + k + ' = ?', speak: 'What is ' + n + ' minus ' + k + '?',
+      build(box, api) {
+        const p = ans();
+        box.append(eqn(n, '−', k, '=', p));
+        const hint = choiceRow(box, near(r, 0, 10).map(v => ({ label: String(v), ok: v === r, after: () => { fillAns(p, r); return n + ' minus ' + k + ' is ' + r + '!'; } })), api);
+        // the hint counts back from the greater number on the counting tape
+        let shown = false;
+        return () => { if (!shown && k) box.firstChild.after(backTapeHint(n, k)); shown = true; hint(); };
+      },
+    };
+  } },
+
+  c4recall: { area: 'math', label: 'Counting back and 1 less', curric: 'Chapter 4 – recall: counting on and back, 1 less than a number', make(l) {
+    const kind = pick(['back', 'back', 'on', 'less']);
+    if (kind === 'less') {
+      const n = rnd(l === 1 ? 3 : 2, 10), ask = 'What is 1 less than ' + n + '?';
+      return {
+        prompt: '__ is 1 less than ' + n + '.', speak: ask,
+        build(box, api) {
+          const p = ans(), c = pick(C3_COLOURS);
+          box.append(cubeTrain(n - 1, 1, c, c === 'red' ? 'blue' : 'red', { label: false }).node, el('div', { class: 'eqn' }, p, el('span', { class: 'words' }, 'is 1 less than ' + n + '.')));
+          return choiceRow(box, near(n - 1, 0, 10).map(v => ({ label: String(v), ok: v === n - 1, after: () => { fillAns(p, n - 1); return (n - 1) + ' is 1 less than ' + n + '!'; } })), api);
+        },
+      };
+    }
+    const back = kind === 'back', start = back ? rnd(6, 10) : rnd(1, 5), seq = upto(0, 5).map(i => back ? start - i : start + i);
+    const line = (back ? 'Count back.' : 'Count on.') + ' Fill in the missing numbers.';
+    return {
+      prompt: line, speak: line,
+      build(box, api) {
+        const cl = countLine(seq.slice(0, 3), 3);
+        box.append(cl.node);
+        return padFill(box, api, cl.boxes, i => [seq[3 + i]], null, () => api.win(seq.join(', ') + '!'));
+      },
+    };
+  } },
+};
+// How often each Chapter 4 activity comes up (higher = more often). Everything on the test comes up about equally.
+const CH4_WEIGHTS = { c4take: 3, c4counton: 3, c4countback: 3, c4bond: 3, c4story: 3, c4word: 3, c4family: 3, c4missing: 3, c4facts: 3, c4recall: 1 };
+
 // Editions: the base game, or a week built from Ellie's school pages. Stars, stickers,
 // decorations and pets are shared; each activity keeps its own level.
 // Week of Oct 5: UFLI 38 reading, with Numbers to 10 math (including "more than 5 / less than 10") as review.
@@ -2545,11 +3013,18 @@ const W1019 = Object.assign({ n10moreless: N10.n10moreless, t1five: T1.t1five, n
 // About 9 in 10 steps are reading; the heart words and spelling come up most.
 const W1019_WEIGHTS = { u40heartspell: 4, u40spell: 4, u40heart: 3, u40roll: 3, u40story: 3, u40read: 3, u40chain: 2,
   n10moreless: 1, t1five: 1, n10compare: 1 };
-const CURRENT_WEEK = 'ch3';
+const CURRENT_WEEK = 'ch4';
 const EDITIONS = {
   base: { name: 'Base edition', note: 'All Grade 1 math and reading activities', skills: SKILLS },
   // A focus edition is the only thing Ellie sees: no spelling test button, and one-tap shop checkout.
-  ch3: { name: 'Chapter 3: Addition Facts to 10', badge: 'Chapter 3 · Addition Facts to 10', skills: CH3, weights: CH3_WEIGHTS, focus: true,
+  // testDay: until the end of that day the title says it is test practice.
+  ch4: { name: 'Chapter 4: Subtraction Facts to 10', badge: 'Chapter 4 · Subtraction Facts to 10', short: 'Chapter 4', skills: CH4, weights: CH4_WEIGHTS, focus: true,
+         testDay: new Date(2026, 11, 17), testName: 'Thursday', blurb: 'The animals need your help! Take away, count back and count on to make them feel better.',
+         guide: 'Level guide for Chapter 4: every level stays within 10. Higher levels add bigger numbers, filling in every blank (whole first), fact families with all four facts, word problems without pictures, and the related-fact problems (Sal, Sandra, Terrel, Jasmine, James).',
+         note: 'Only Chapter 4 math (pages 66-95), for the unit test: taking away, counting on from the number that is less (and What\'s Hidden?), counting back from the greater number, number bonds, subtraction stories, real-world problems, fact families and missing numbers. While it is on, the spelling test is hidden and the shop checkout is one tap.' },
+  ch3: { name: 'Chapter 3: Addition Facts to 10', badge: 'Chapter 3 · Addition Facts to 10', short: 'Chapter 3', skills: CH3, weights: CH3_WEIGHTS, focus: true,
+         blurb: 'The animals need your help! Add and count on to make them feel better.',
+         guide: 'Level guide for Chapter 3: every level stays within 10. Higher levels add bigger jumps (up to 4 more), choosing the greater number to count on from, filling in every blank, and word problems without pictures.',
          note: 'Only Chapter 3 math (pages 43-60): counting on from the greater number, "What is 2 more than 7?", number bonds, addition sentences, adding in any order, addition stories and word problems. While it is on, the spelling test is hidden and the shop checkout is one tap.' },
   w1019: { name: 'Week of Oct 19', badge: 'short e words · said, you, what, have', skills: W1019, weights: W1019_WEIGHTS, ufli: U40_CFG,
            note: 'Reading first (about 9 in 10 steps): UFLI Lesson 40 (short e review): read and write the heart words said, you, what, have; Roll and Read; the story "The Pet Hen"; short e spelling, chains and sentences · A little Numbers to 10 math review' },
@@ -2562,12 +3037,14 @@ const EDITIONS = {
   test1: { name: 'Chapter 1 test practice', badge: 'Test practice: Numbers to 10', skills: TEST_SKILLS, weights: TEST_WEIGHTS, first: ['t1five', 'n10moreless'], temporary: true,
           note: 'Only the Chapter 1 unit test topics, with extra "more than 5 / less than 10" questions. Ends by itself after Monday, October 5.' },
 };
-const ALL_SKILLS = Object.assign({}, SKILLS, N10, T1, U38, U39, U40, CH3);
+const ALL_SKILLS = Object.assign({}, SKILLS, N10, T1, U38, U39, U40, CH3, CH4);
 // When a new week ships, switch to it once; after that the Grown-ups corner choice sticks.
 if (S.weekSeen !== CURRENT_WEEK) { S.edition = CURRENT_WEEK; S.weekSeen = CURRENT_WEEK; save(); }
 const testOn = () => Date.now() < TEST_UNTIL && !S.testOff;
 const edition = () => testOn() ? EDITIONS.test1 : EDITIONS[S.edition] || EDITIONS.base;
 const focusOn = () => !testOn() && !!edition().focus;
+// a focus edition's test is still ahead (until the end of the test day)
+const testAhead = () => focusOn() && edition().testDay && Date.now() < +edition().testDay + 864e5;
 const levelOf = k => S.lvl[k] || (ALL_SKILLS[k] && ALL_SKILLS[k].start) || 1;
 const areaSkills = area => Object.keys(edition().skills).filter(k => ALL_SKILLS[k].area === area && !(ALL_SKILLS[k].needsVoice && !canSpeak));
 
@@ -2596,8 +3073,9 @@ function showTitle() {
     el('h1', null, S.name + "'s ", el('span', null, 'Animal'), ' Clinic'),
     el('div', { class: 'badge-doc' }, '🩺 Dr. ' + S.name + ', Veterinarian'),
     testOn() ? el('div', { class: 'week-badge test' }, '📝 ' + edition().badge + ' · test on Monday')
+      : testAhead() ? el('div', { class: 'week-badge test' }, '📝 Test practice: ' + edition().badge + ' · test on ' + edition().testName)
       : S.edition !== 'base' && EDITIONS[S.edition] ? el('div', { class: 'week-badge' }, '📚 ' + (focusOn() ? 'Now learning: ' : 'This week: ') + (edition().badge || edition().name)) : null,
-    el('p', null, focusOn() ? 'The animals need your help! Add and count on to make them feel better.' : 'The animals need your help! Count, read and solve to make them feel better.'),
+    el('p', null, focusOn() ? edition().blurb : 'The animals need your help! Count, read and solve to make them feel better.'),
     el('div', { class: 'btnrow', style: 'justify-content:flex-start' },
       btn({ class: 'big', onclick: () => { sfx.good(); say('Welcome, Doctor ' + S.name + '! Your patients are waiting.'); showRoom(); } }, 'Open the clinic ▶'),
       focusOn() ? null : btn({ class: 'big sun', onclick: () => { sfx.good(); showSpellTest(); } }, '🏷️ Spelling test')),
@@ -3132,16 +3610,16 @@ function showParent() {
       el('span', null, 'Subjects'), seg([['both', 'Math + Reading'], ['math', 'Math only'], ['lang', 'Reading only']], S.mix, v => { S.mix = v; }),
       el('span', null, 'Shop checkout'), seg([[true, 'Count star bags'], [false, 'One-tap buy']], S.checkoutMath, v => { S.checkoutMath = v; })),
     el('p', null, 'Stars (5 per patient) are spent in the clinic shop, on decorations and on adopting animals ' + S.name + ' has already helped. With "Count star bags", she pays by tapping 10-star and 5-star bags while the narrator counts along. Adopted pets never get sick or sad; after a couple of days away they just say they missed her.' +
-      (focusOn() ? ' While Chapter 3 is on, buying is one tap, so all of her counting practice is Chapter 3.' : '')),
+      (focusOn() ? ' While ' + edition().short + ' is on, buying is one tap, so all of her practice is ' + edition().short + '.' : '')),
     el('p', null, 'Stars now: ' + S.stars + ' · Decorations: ' + S.owned.length + ' of ' + DECOR.length + ' · Pets adopted: ' + Object.keys(S.pets).length),
     !canSpeak ? el('p', null, 'This browser cannot read aloud, so the "find the word you hear" activity is turned off.') : null,
     el('div', { class: 'tablewrap' }, el('table', null,
       el('thead', null, el('tr', null, ['Subject', 'Skill', 'Level', 'Done', 'First try'].map(h => el('th', null, h)))),
       el('tbody', null, rows))),
-    el('p', null, focusOn() ? 'Level guide for Chapter 3: every level stays within 10. Higher levels add bigger jumps (up to 4 more), choosing the greater number to count on from, filling in every blank, and word problems without pictures.'
+    el('p', null, focusOn() ? edition().guide
       : 'Level guide for number work: level 1 uses numbers to 10, level 2 to 20, level 3 to 50. Skip counting goes 10s → 5s → 2s. Coins go from naming coins to paying with nickels and dimes, then quarters.'),
     el('h3', { style: 'font-size:22px' }, '🏷️ Spelling test'),
-    el('p', null, (focusOn() ? 'While Chapter 3 is on, the spelling test button is hidden from ' + S.name + '. ' : '') + 'The spelling test uses ' + EDITIONS[tagWeek()].name + ': its heart words (' + tagCfg().heart.join(', ') + ') plus ' +
+    el('p', null, (focusOn() ? 'While ' + edition().short + ' is on, the spelling test button is hidden from ' + S.name + '. ' : '') + 'The spelling test uses ' + EDITIONS[tagWeek()].name + ': its heart words (' + tagCfg().heart.join(', ') + ') plus ' +
       TAG_TEST_SIZE + ' words in all from that week\'s list. To practise the exact words from school, type them here (separated by commas or spaces). Clear the box to go back to the automatic list. Typed words not in the week\'s list are read by the device voice.'),
     el('div', { class: 'settings' }, el('label', { for: 'test-words' }, 'Test words', testIn)),
     el('div', { class: 'tablewrap' }, (S.spellTests || []).length ? el('table', null,

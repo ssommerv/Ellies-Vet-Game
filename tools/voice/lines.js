@@ -231,6 +231,43 @@ window.voiceLines = function (T) {
     range(pr.none ? 1 : 2, 10).forEach(n => add(c3(pr.W, n)));
   });
 
+  // Chapter 4: Subtraction Facts to 10 (same ranges as the activities in game.html)
+  add('Use number bonds to subtract.', 'Tell a subtraction story.', 'Biscuit hid some bones under the blanket!', 'Tap the blanket to count on.',
+    'How many did Biscuit hide?', 'How many steps?', 'How many are left?', 'Use related facts to help you.', 'Each fact in a fact family has the same parts and whole.',
+    'Write the missing fact in the fact family.', 'Write the missing facts in the fact family.', 'Use the picture to write a fact family.', 'Count back.', 'Count on.');
+  range(1, 9).forEach(k => add('Cross out ' + k + '.', 'Biscuit hid ' + k + (k === 1 ? ' bone!' : ' bones!')));
+  range(1, 10).forEach(n => add('Count on from the number that is less, ' + n + '.', 'Stop at ' + n + '.', 'Start from the greater number, ' + n + '.',
+    'Count back from ' + n + '.', 'Count on from ' + n + '.', 'There were ' + n + '.', n === 1 ? 'Now there is 1.' : 'Now there are ' + n + '.'));
+  range(1, 4).forEach(k => add('Count back ' + k + (k === 1 ? ' step.' : ' steps.')));
+  range(0, 10).forEach(n => range(0, n).forEach(k => {
+    const r = n - k;
+    add('What is ' + n + ' minus ' + k + '?', n + ' minus ' + k + ' is ' + r + '!', n + ' minus ' + k + ' is equal to ' + r + '.');
+    if (k) add('What is ' + k + ' less than ' + n + '?', k + ' less than ' + n + ' is ' + r + '!', r + ' is ' + k + ' less than ' + n + '!', k + ' taken away from ' + n + ' is ' + r + '.');
+    if (k && r) add(n + ' minus what is equal to ' + r + '?', 'What minus ' + k + ' is equal to ' + r + '?', k + ' plus what is equal to ' + n + '?', 'What plus ' + k + ' is equal to ' + n + '?');
+  }));
+  range(6, 10).forEach(s => add(range(0, 5).map(i => s - i).join(', ') + '!'));
+  range(1, 5).forEach(s => add(range(s, s + 5).join(', ') + '!'));
+  T.C4_THINGS.forEach(([, many, one]) => range(1, 9).forEach(r => add(r === 1 ? '1 ' + one + ' is left.' : r + ' ' + many + ' are left.')));
+  range(2, 10).forEach(w => range(1, w - 1).forEach(a => add('Use the numbers ' + w + ', ' + a + ' and ' + (w - a) + ' to write a fact family.')));
+  T.C4_BONDS.forEach(t => { add(t.Q); range(1, 9).forEach(n => add(c3(t.W, n))); });
+  T.C4_STORIES.forEach(st => {
+    add(st.Q);
+    range(3, 10).forEach(n => add(c3(st.A, n)));
+    range(st.zero ? 0 : 1, st.all ? 10 : 9).forEach(n => add(c3(st.B, n)));
+    range(st.all ? 0 : 1, st.zero ? 10 : 9).forEach(n => add(c3(st.W, n)));
+  });
+  T.C4_PROBLEMS.forEach(pr => {
+    add(c3(pr.Q));
+    if (pr.S) add(pr.S);
+    range(3, 10).forEach(n => add(c3(pr.A, n)));
+    range(1, 9).forEach(n => add(c3(pr.some ? pr.C : pr.B, n), c3(pr.W, n)));
+  });
+  T.C4_RELATED.forEach(pr => {
+    add(pr.Q);
+    if (pr.type === 'start') { add(pr.A); range(1, 5).forEach(n => add(c3(pr.B, n), c3(pr.C, n))); range(2, 10).forEach(n => add(c3(pr.W, n))); }
+    else { add(pr.B); range(1, 5).forEach(n => add(c3(pr.A, n), c3(pr.W, n))); range(2, 10).forEach(n => add(c3(pr.C, n))); }
+  });
+
   // adopted pets
   A.forEach(a => add('You adopted ' + a.name + '!', 'Welcome to the family, ' + a.name + '!', 'Say hi to ' + a.name + '!',
     a.name + ' missed you!', a.name + ' loves the food!', a.name + ' loves pats!', a.name + ' loves to play!', a.name + ' is so happy!'));
